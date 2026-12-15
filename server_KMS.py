@@ -13,6 +13,13 @@ from html import escape as html_escape
 UPLOAD_DIR = "uploads"
 CHUNK_SIZE = 65536          # 64 KB per read for progress updates
 
+# ------------------------------------------------------------
+# After-upload verification toggle
+#   1 = enabled  (compare saved size vs received size)
+#   0 = disabled (skip verification, always report success)
+# ------------------------------------------------------------
+ENABLE_VERIFY = 1
+
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 IS_TTY = sys.stdout.isatty()
@@ -534,7 +541,14 @@ class UploadHandler(BaseHTTPRequestHandler):
                 out_file.write(file_data)
 
             saved_size = os.path.getsize(filepath)
-            ok = (saved_size == expected_size)
+
+            # ---------- verification (toggle) ----------
+            if ENABLE_VERIFY:
+                ok = (saved_size == expected_size)
+                verify_text = ("OK - size matches" if ok else "MISMATCH!")
+            else:
+                ok = True
+                verify_text = "DISABLED (skipped)"
 
             print("========== UPLOAD REPORT ==========")
             print("Filename        : %s" % filename)
@@ -546,8 +560,9 @@ class UploadHandler(BaseHTTPRequestHandler):
                   % (existing_size, human_size(existing_size)))
             print("Saved after     : %d bytes (%s)"
                   % (saved_size, human_size(saved_size)))
-            print("Verify          : %s"
-                  % ("OK - size matches" if ok else "MISMATCH!"))
+            print("Verify          : %s" % verify_text)
+            print("Verify enabled  : %s"
+                  % ("YES (1)" if ENABLE_VERIFY else "NO (0)"))
             print("Path            : %s" % os.path.abspath(filepath))
             print("===================================\n")
 
@@ -599,6 +614,7 @@ if __name__ == "__main__":
     print("====================================")
     print("Server running on port 8000")
     print("Upload directory:", os.path.abspath(UPLOAD_DIR))
+    print("Verify after upload:", "ENABLED" if ENABLE_VERIFY else "DISABLED")
     print("====================================")
 
     try:
