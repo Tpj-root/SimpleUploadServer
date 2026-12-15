@@ -18,3 +18,41 @@ python3 --version
 ```
 
 Works in **Python 3.8 → 3.13+**.
+
+
+
+Terminal 1:  py server_KMS.py    →  port 8000  (UPLOAD)
+Terminal 2:  py Http_server.py   →  port 8001  (DOWNLOAD)
+
+
+
+
+
+### xhorse
+
+```
+http://i.xhorse.com/index?vpath=%2F&vmode=1
+
+
+```
+
+XTOOL
+
+```
+
+
+```
+
+
+
+### AUTEL
+
+```
+Files --> internal storage --> Scan -> userData -> Programmer
+
+```
+
+
+
+
+
