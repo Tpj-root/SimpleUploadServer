@@ -28,7 +28,7 @@ Terminal 2:  py Http_server.py   →  port 8001  (DOWNLOAD)
 
 
 
-### xhorse
+### Xhorse_Max_Pro
 
 ```
 http://i.xhorse.com/index?vpath=%2F&vmode=1
@@ -40,6 +40,9 @@ XTOOL
 
 ```
 
+
+
+Internal memory --> Diagnosis --> UserData--> Adapter
 
 ```
 
@@ -54,5 +57,15 @@ Files --> internal storage --> Scan -> userData -> Programmer
 
 
 
+
+
+
+
+
+### TESTED 
+
+XTOOL -- XT80 
+buildnumber : v3.2.8_20260707
+Android verison : 10
 
 
